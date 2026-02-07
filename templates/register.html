@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register for Auction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .register-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .register-input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .register-button {
+            padding: 12px 30px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 80%;
+            margin: 10px 0;
+        }
+        .back-button {
+            background-color: #6c757d;
+        }
+        .register-button:hover {
+            background-color: #45a049;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            color: #dc3545;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>Register New Account</h2>
+        {% if error %}
+        <p class="error-message">{{ error }}</p>
+        {% endif %}
+        <form action="{{ url_for('register') }}" method="POST">
+            <input type="text" name="username" class="register-input" 
+                   required placeholder="Username">
+            <input type="password" name="password" class="register-input" 
+                   required placeholder="Password">
+            <input type="password" name="confirm_password" class="register-input" 
+                   required placeholder="Confirm Password">
+            <button type="submit" class="register-button">Register & Login</button>
+        </form>
+        <a href="{{ url_for('home') }}">
+            <button class="register-button back-button">Back to Login</button>
+        </a>
+    </div>
+</body>
+</html>
+

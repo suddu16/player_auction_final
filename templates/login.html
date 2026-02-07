@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auction Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .login-input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .login-button {
+            padding: 12px 30px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 80%;
+            margin: 10px 0;
+        }
+        .register-button {
+            background-color: #3498db;
+        }
+        .login-button:hover {
+            background-color: #45a049;
+        }
+        .register-button:hover {
+            background-color: #2980b9;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            color: #dc3545;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login to Auction</h2>
+        {% if error %}
+        <p class="error-message">{{ error }}</p>
+        {% endif %}
+        <form action="/login" method="POST">
+            <input type="text" name="username" class="login-input" 
+                   required placeholder="Username">
+            <input type="password" name="password" class="login-input" 
+                   required placeholder="Password">
+            <button type="submit" class="login-button">Login</button>
+        </form>
+        <a href="{{ url_for('register') }}">
+            <button class="login-button register-button">Register New Account</button>
+        </a>
+    </div>
+</body>
+</html>
+
